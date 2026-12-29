@@ -1,4 +1,3 @@
-// MIT: mars-tw, ashes-convoy R86. Exact subset; see source-manifest.json.
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }

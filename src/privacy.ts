@@ -5,8 +5,8 @@ import {currentLanguage} from './language';
 export const policyUrl='https://mars-tw.github.io/emberline-last-haven/site/privacy.html';
 // Only the controls follow the game language. The two published texts stay intact.
 const labels={
- 'zh-Hant':{title:'隱私政策',back:'返回設定',source:'公開網頁',text:'正文語言',zh:'繁體中文',en:'英文',toZh:'切換為繁體中文',toEn:'切換為英文'},
- 'zh-Hans':{title:'隐私政策',back:'返回设置',source:'公开网页',text:'正文语言',zh:'繁体中文',en:'英语',toZh:'切换为繁体中文',toEn:'切换为英语'},
+ 'zh-Hant':{title:'隱私政策',back:'返回設定',source:'政策原文',text:'正文語言',zh:'繁體中文',en:'英文',toZh:'切換為繁體中文',toEn:'切換為英文'},
+ 'zh-Hans':{title:'隐私政策',back:'返回设置',source:'政策原文',text:'正文语言',zh:'繁体中文',en:'英语',toZh:'切换为繁体中文',toEn:'切换为英语'},
  en:{title:'Privacy policy',back:'Back to settings',source:'Public page',text:'Policy language',zh:'Traditional Chinese',en:'English',toZh:'Read in Traditional Chinese',toEn:'Read in English'},
  ja:{title:'プライバシーポリシー',back:'設定に戻る',source:'公開ページ',text:'本文の言語',zh:'繁体字中国語',en:'英語',toZh:'繁体字中国語で読む',toEn:'英語で読む'},
  ko:{title:'개인정보 처리방침',back:'설정으로',source:'공개 웹페이지',text:'본문 언어',zh:'중국어 번체',en:'영어',toZh:'중국어 번체로 읽기',toEn:'영어로 읽기'}
@@ -23,7 +23,7 @@ export function readPolicy(){
  <button type="button" id="policy-language" aria-describedby="policy-current"></button>
  <p class="policy-source">${copy.source}<br>${policyUrl}</p>`;
  const article=new DOMParser().parseFromString(policy,'text/html').querySelector('main')!;
- // 原生殼不允許跳離遊戲。列出可選取的完整網址和信箱，離線可查。
+ // 原生殼不允許跳離遊戲。列出可選取的完整位置和信箱，離線可查。
  for(const a of article.querySelectorAll('a')){
   const text=document.createElement('span');
   text.textContent=a.protocol==='https:'?a.textContent+'（'+a.href+'）':a.textContent;

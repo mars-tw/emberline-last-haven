@@ -1,21 +1,29 @@
 {
   "name": "emberline-last-haven",
-  "version": "0.23.0",
-  "private": false,
+  "version": "2.3.0",
+  "private": true,
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build && node scripts/precache.mjs",
-    "preview": "vite preview --host 127.0.0.1 --port 4179 --strictPort",
-    "test": "vitest run && node vendor/ashes/scripts/test-r86-convoy-latch.js && node vendor/ashes/scripts/test-rules.js && node vendor/ashes/scripts/test-economy.js",
-    "check": "npm run test && npm run build"
+    "build": "tsc --noEmit && vite build",
+    "native:sync": "npm run build && cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.5.2",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.5.2",
+    "@capacitor/ios": "8.5.2"
   },
   "devDependencies": {
-    "@types/node": "24.0.0",
-    "playwright": "1.61.1",
+    "@capacitor/cli": "8.5.2",
     "typescript": "5.9.3",
     "vite": "7.3.1",
-    "vitest": "4.1.11"
+    "@types/node": "24.0.0"
+  },
+  "overrides": {
+    "tar": "7.5.22",
+    "uuid": "11.1.1",
+    "postcss": "8.5.29",
+    "source-map-js": "1.2.2"
   }
 }

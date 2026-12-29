@@ -1,3 +1,5 @@
+import {App} from '@capacitor/app';
+import {Capacitor} from '@capacitor/core';
 import './style.css';
 import {installLanguages,changeLanguage,languageCaption,sameText} from './language';
 import './language.css';
@@ -125,30 +127,7 @@ function persist(){
  $('save-state').textContent=saved?'進度存好了':'進度存不進去，先到行車簿存一份備份。';$('save-state').dataset.quiet=String(saved);}
 function applyLook(){try{localStorage.setItem(LOOK_KEY,String(look));}catch{/* 記不住也照樣能玩。 */}renderer.light.setLevel(2-look,look>0);}
 if(look)renderer.light.setLevel(2-look,true);
-// Only the Android staging overlay installs this bridge. Reuse backup validation
-// and replace live state too, so the background saver cannot undo a restore.
-if ((window as any).Capacitor?.isNativePlatform?.() && (window as any).Capacitor?.getPlatform?.() === 'android') (window as any).marsGame = {
-  ready: () => book.open,
-  take() {
-    if (waiting) return null;
-    persist();
-    if (!saved) throw Error('save');
-    const current = parseCampaign(localStorage.getItem('emberline.campaign.v1'));
-    if (!current) throw Error('campaign');
-    return current;
-  },
-  restore(value:unknown) {
-    const next = parseCampaign(JSON.stringify(value));
-    if (!next) return false;
-    const candidate = keepAdSupply(c,next);
-    if (!save(candidate,localStorage)) return false;
-    c = candidate;
-    waiting = false;
-    return true;
-  }
-};
-
-const native=Boolean((window as any).MarsGameNative?.native);
+const native=true;
 // 沒有原生外掛和單元設定（也就是網頁版）時，下面的入口都不會出現。
 const ads=createAds(window,readAdConfig(document)),showAd=ads.watch;
 // 廣告有自己的聲音，播的時候遊戲先安靜，看完再接回來。
@@ -418,11 +397,17 @@ function frame(now:number){const start=performance.now(),dt=Math.min((now-last)/
  if(loaded&&c.screen==='play'){samples.push(performance.now()-start);if(samples.length>4000)samples.shift();}
  requestAnimationFrame(frame);
 }
-// Read-only telemetry: tests never mutate campaign or simulation through this object.
-Object.defineProperty(window,'emberlineTelemetry',{value:()=>({frames:[...samples],mode:modeFor(c.segment),loaded,paused,baitPreview,entities:c.progress.enemies.length,actors:renderer.actors,artPaths:[...renderer.images.keys()],sceneArt:renderer.sceneArt,lamps:structuredClone(renderer.lamps),beams:structuredClone(renderer.beams),lurkers:structuredClone(renderer.lurkers),hatches:renderer.view?(['west','center','east'] as const).map(lane=>({lane,...hatch(renderer.view!,lane)})):[],light:{level:renderer.light.level,active:renderer.light.active},carriage:structuredClone(renderer.carriageArt.state),sound:sound.report(),road:{hint:hint?.key??null,signs:structuredClone(renderer.signs),stops:c.progress.stops.map(s=>({...s,x:stopX(s),y:stopY(s,c.progress.time)})),wave:waveIn(c),tide:nextTide(c),hazards:structuredClone(renderer.hazards),truckX:c.progress.x},seats:{...c.seats},nightPresentation:nightPresentation(c),nightWatcher:watchIdentity(c),cssScale:renderer.cssScale,lureStates:c.progress.enemies.map(e=>({id:e.id,group:e.group,lane:e.lane,state:lureState(c,e),x:e.x,y:e.y})),liveProgress:structuredClone(c.progress)}),writable:false});
 if(!restored.found)c.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 render();
 // 恢復已存在的事件。不要呼叫上次的選項，玩家親自決定深入或回車。
 if(reopenStation&&stationBookmark(c)&&!document.querySelector('dialog[open]'))explore(c,act,persist);
 $('begin')?.setAttribute('disabled','');$('save-state').textContent=restored.message||'正在發動車子……';renderer.ready.then(()=>{loaded=true;$('begin')?.removeAttribute('disabled');$('save-state').textContent=restored.message||(native?'車子熱好了，沒有網路也能開。':'車子熱好了。');$('save-state').dataset.quiet=String(!restored.message);}).catch(e=>{loaded=false;console.warn(e);$('save-state').textContent='有幾張圖沒載到。';const overlay=$('overlay');overlay.hidden=false;overlay.replaceChildren();const title=document.createElement('h2');title.textContent='車子還沒發動';const detail=document.createElement('p');detail.textContent='有幾張圖沒載到。看一下網路有沒有通，再發動一次。進度都還在。';const reload=document.createElement('button');reload.textContent='再發動一次';reload.className='primary';reload.onclick=()=>location.reload();overlay.append(title,detail,reload);});requestAnimationFrame(frame);
-if(!native&&'serviceWorker' in navigator&&import.meta.env.PROD)navigator.serviceWorker.register('/sw.js').catch(()=>{$('save-state').textContent='現在還不能離線玩，連著網路再開一次就可以。';});
+
+if(Capacitor.isNativePlatform()){
+ void App.addListener('backButton',()=>{
+  const dialog=document.querySelector<HTMLDialogElement>('dialog[open]');
+  if(dialog){const back=dialog.querySelector<HTMLButtonElement>('.book-header button:not([disabled])'); if(back) back.click();else dialog.close();return;}
+  if(c.screen==='play'&&!paused){openBook();return;}
+  void App.minimizeApp();
+ });
+}

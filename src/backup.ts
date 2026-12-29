@@ -15,5 +15,5 @@ export async function readBackup(text:string):Promise<string|null>{
  const t=text.trim();if(!t.startsWith(HEAD))return t;
  try{return new TextDecoder().decode(await through(Uint8Array.from(atob(t.slice(HEAD.length).replace(/\s+/g,'')),c=>c.charCodeAt(0)),new DecompressionStream('deflate')));}catch{return null;}
 }
-/** 存檔裡的字要放進網頁片段前先過這一關。備份檔可能是別人給的。 */
+/** 存檔裡的字要放進畫面文字前先過這一關。備份檔可能是別人給的。 */
 export const plain=(text:unknown)=>String(text??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);

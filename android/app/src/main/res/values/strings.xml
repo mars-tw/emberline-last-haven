@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">燼途：最後一站</string>
+    <string name="title_activity_main">燼途：最後一站</string>
+    <string name="package_name">tw.mars.ashesconvoy.open</string>
+    <string name="custom_url_scheme">tw.mars.ashesconvoy.open</string>
+</resources>

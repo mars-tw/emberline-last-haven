@@ -1,5 +1,0 @@
-AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-
-2 !== 3
-
-    at file:///C:/Users/digimkt/Desktop/%E9%81%8A%E6%88%B2/apocalypse-anthology/scripts/browser.mjs:57:89

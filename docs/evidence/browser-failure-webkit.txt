@@ -1,3 +1,0 @@
-AssertionError [ERR_ASSERTION]: real pointer drift must fling actual latched enemies
-    at drive (file:///C:/Users/digimkt/Desktop/%E9%81%8A%E6%88%B2/apocalypse-anthology/scripts/browser.mjs:23:237)
-    at async file:///C:/Users/digimkt/Desktop/%E9%81%8A%E6%88%B2/apocalypse-anthology/scripts/browser.mjs:43:265

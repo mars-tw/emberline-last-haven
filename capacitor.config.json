@@ -1,0 +1,21 @@
+{
+  "appId": "tw.mars.ashesconvoy.open",
+  "appName": "燼途：最後一站",
+  "webDir": "dist",
+  "loggingBehavior": "none",
+  "server": {
+    "hostname": "localhost",
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#2b2620"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#2b2620",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false
+  }
+}

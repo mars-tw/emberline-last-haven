@@ -18,7 +18,7 @@ export function boardTrain(c:Campaign,route:Route,gear:Gear){
 
 export function outfit(c:Campaign){
  const {net,bell}=c.progress.used;
- if(bell)return '車頭警鈴・開場多 5 秒準備';
+ if(bell)return '車頭警鈴・首波多 5 秒';
  if(net===1)return '行李車・首次擋車頂免費';
  if(net===2)return `護網已用掉，下次要 ${counterCost(c,'roof')} 補給`;
  return '';
