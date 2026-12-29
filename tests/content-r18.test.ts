@@ -22,8 +22,8 @@ it.each([0,1,2,3])('structured controls retain all visible original words and pr
    expect(p.action.length).toBeGreaterThan(0);
    expect(p.action+p.cost+p.outcome).toBe(nightControlText(c,choice));
    expect(p.full).toBe(nightControlText(c,choice));
-   if(choice!=='brace')expect(p.cost).toContain('2補給');
-   else {expect(p.cost).toContain('免費');if(!shield)expect(p.outcome).toContain('車損'+Math.max(3,7-level)+'％');}
+   if(choice!=='brace')expect(p.cost).toContain('2 補給');
+   else {expect(p.cost).toContain('免費');if(!shield)expect(p.outcome).toContain('車體 -'+Math.max(3,7-level)+'％');}
   }
  }
 });
@@ -31,7 +31,7 @@ it.each([0,1,2,3])('structured controls retain all visible original words and pr
 it('the settled block still exposes the genuinely spent shield rather than a new cost',()=>{
  const c=newCampaign();c.segment=2;begin(c);c.crew.rested=c.crew.plan.watch;c.crew.shield=0;
  c.progress.nightFeedback={age:.8,wave:1,threat:'roof',choice:'brace',beforeShield:1,afterShield:0,beforeHull:90,afterHull:90,outcome:'blocked'};
- const p=nightControlParts(c,'brace');expect(p.full).toContain('盾已用完');
+ const p=nightControlParts(c,'brace');expect(p.full).toContain('護板用掉了');
  expect(p.action+p.cost+p.outcome).toBe(p.full);
  expect(p.cost).toBe('');
 });

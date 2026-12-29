@@ -13,12 +13,12 @@ it('three primary card fields contain no arithmetic; unchanged roles are absent 
  const c=newCampaign();c.level=1;c.crew.fatigue=[3,0,2];
  for(let i=0;i<3;i++){const html=crewCardView(c,i);expect(html).not.toContain('×');expect(html.match(/class="card-role"/g)).toHaveLength(1);expect(html.match(/class="card-fatigue"/g)).toHaveLength(1);expect(html.match(/class="card-effect/g)).toHaveLength(1);}
  const delta=crewComparison(c,1,'rest').split('<details')[0];expect(delta).not.toContain('老席');expect(delta).not.toContain('×');
- const detail=crewEffectView(c);for(const name of ['基礎秒數','疲勞','工作增加','下限補正'])expect(detail).toContain(name);expect(detail).toContain('×');
+ const detail=crewEffectView(c);for(const name of ['熹','累了手慢，多等 2.25 秒','疲勞'])expect(detail).toContain(name);expect(detail).not.toMatch(/×|基礎|補正/);
 });
 it('the same selected rescue branch adds two people once, presents both named portraits and survives reload',()=>{
  const c=newCampaign();c.segment=4;begin(c);finish(c);const people=c.people;
  expect(chooseRelay(c,'rescue')).toBe(true);expect(c.people).toBe(people+2);
- const view=rescueTeamView(c);for(const text of ['林叔','阿禾','rescue-portraits.webp','接手警戒','搶修'])expect(view).toContain(text);
+ const view=rescueTeamView(c);for(const text of ['林叔','阿禾','rescue-portraits.webp','幫忙看外面','幫忙修車'])expect(view).toContain(text);
  expect(chooseRelay(c,'repair')).toBe(false);expect(rescueTeamView(parse(JSON.stringify(c))!)).toBe(view);
 });
 

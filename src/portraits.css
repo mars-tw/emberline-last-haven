@@ -1,0 +1,40 @@
+/* 一人一張三欄圖集，直接顯示對應表情，不額外載圖或播放過場。 */
+.talk-portraits{
+ display:flex;align-items:end;justify-content:center;
+ background:#b8b5af url('/art/r24/view-0.webp') 25% center / cover;
+ background-blend-mode:multiply;padding-top:5px;margin-bottom:10px;
+}
+.talk-portraits[data-chapter="1"]{background-image:url('/art/r24/view-1.webp');background-position:center}
+.talk-portraits[data-chapter="2"]{background-image:url('/art/r24/view-2.webp');background-position:53% center}
+.talk-portraits figure{width:min(50%,24dvh,238px);position:relative;margin:0}
+.talk-portraits figure:only-child{width:min(70%,25dvh,238px)}
+.talk-portraits img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:left}
+.talk-portraits [data-mood="smile"]{object-position:center}
+.talk-portraits [data-mood="quiet"]{object-position:right}
+.talk-portraits figcaption{
+ position:absolute;inset:auto 0 0;text-align:center;font-weight:700;
+ color:#ffdfaa;text-shadow:0 1px 4px #000;background:#100d0cd9;padding:2px 0;
+}
+#talk-close{flex-shrink:0}
+#talk .talk-options button{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#talk .talk-options small{white-space:nowrap}
+
+/* 矮手機橫放時，把選項移到右手邊。 */
+@media(max-height:680px) and (min-aspect-ratio:5/4){
+ #talk-content{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:14px;align-items:center}
+ #talk .talk-options{margin:0}
+ .talk-portraits figure,.talk-portraits figure:only-child{width:min(50%,33dvh,194px)}
+}
+@media(max-height:680px){
+ #talk{border-width:18px;border-image-width:24px}
+ #talk .book-header{padding-bottom:4px}
+ #talk-title{font-size:18px}
+ #talk button{min-height:44px;border-width:9px;padding:3px 6px;font-size:15px}
+ #talk .talk-lines p{font-size:15px;line-height:1.4;margin:4px 0}
+ #talk .talk-options{gap:6px}
+ .talk-portraits{margin-bottom:5px}
+ .talk-portraits figcaption{font-size:14px;padding:0}
+}
+@media(max-width:370px), (max-height:680px) and (min-aspect-ratio:5/4){
+ #talk .talk-options button{display:block}
+}

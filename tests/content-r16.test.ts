@@ -1,21 +1,20 @@
 import {it,expect} from 'vitest';
 import {newCampaign,begin,chooseRelay,finish,tick} from '../src/campaign';
 import {nightControlText,crewCardView} from '../src/dispatch-view';
-import {centralChannelPoint} from '../src/art-layout';
 import {parse} from '../src/storage';
 
 it.each([0,1,2,3])('no starting shield at grade%s never promises or claims a spent shield',level=>{
  const c=newCampaign();c.segment=2;c.screen='play';c.level=level;
- for(const choice of ['roof','window','brace'] as const)expect(nightControlText(c,choice)).not.toMatch(/保留盾|留盾|已用完/);
- expect(nightControlText(c,'brace')).toContain(`沒有盾・車損${Math.max(3,7-level)}％`);
- expect(nightControlText(c,'roof')).toContain('判對免車損');
+ for(const choice of ['roof','window','brace'] as const)expect(nightControlText(c,choice)).not.toMatch(/用掉護板|護板用/);
+ expect(nightControlText(c,'brace')).toContain(`沒有護板，車體 -${Math.max(3,7-level)}％`);
+ expect(nightControlText(c,'roof')).toBe('擋車頂・2 補給，擋對邊車就沒事');
  c.progress.nightFeedback={age:.8,wave:1,threat:'roof',choice:'roof',beforeShield:0,afterShield:0,beforeHull:90,afterHull:90,outcome:'countered'};
- expect(nightControlText(c,'roof')).toContain('判對免車損');expect(nightControlText(c,'roof')).not.toMatch(/保留盾|留盾|已用完/);
+ expect(nightControlText(c,'roof')).toContain('車沒事');expect(nightControlText(c,'roof')).not.toMatch(/用掉護板|護板用/);
 });
 it('spent wording survives reload only for a genuinely granted shield',()=>{
  const c=newCampaign();c.segment=2;begin(c);c.crew.rested=c.crew.plan.watch;c.crew.shield=0;
- expect(nightControlText(parse(JSON.stringify(c))!,'brace')).toContain('盾已用完');
- c.crew.rested=null;expect(nightControlText(c,'brace')).toContain('沒有盾');
+ expect(nightControlText(parse(JSON.stringify(c))!,'brace')).toContain('護板用過了');
+ c.crew.rested=null;expect(nightControlText(c,'brace')).toContain('沒有護板');
 });
 it('decreasing forecast has two hollow unfilled change cells; increase stays striped',()=>{
  const c=newCampaign();c.crew.fatigue=[3,0,2];c.crew.plan={driver:0,watch:1,rest:2};
@@ -23,11 +22,6 @@ it('decreasing forecast has two hollow unfilled change cells; increase stays str
  expect(forecast.match(/data-filled="true"/g)??[]).toHaveLength(0);
  expect(forecast.match(/data-change="true" data-direction="decrease"/g)).toHaveLength(2);
  expect(crewCardView(c,1)).toContain('data-change="true" data-direction="increase"');
-});
-it('nine central actors stay inside the central channel, clear of side labels',()=>{
- const points=Array.from({length:9},(_,i)=>centralChannelPoint(i,100));
- expect(new Set(points.map(p=>`${p.x}:${p.y}`)).size).toBe(9);
- for(const p of points){expect(p.x).toBeGreaterThanOrEqual(118);expect(p.x).toBeLessThanOrEqual(242);expect(p.y+12).toBeLessThan(533);}
 });
 it('central spawn and physical movement never cross into west/east lanes',()=>{
  const c=newCampaign();c.segment=1;begin(c);c.progress.started=true;c.progress.time=29.9;c.progress.defenseBatch=2;

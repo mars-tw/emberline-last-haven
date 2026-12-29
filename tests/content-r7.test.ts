@@ -8,20 +8,20 @@ const run=(c:ReturnType<typeof newCampaign>,seconds:number)=>{for(let i=0;i<seco
 function relay(hull=69){const c=newCampaign();c.segment=4;begin(c);finish(c);c.hull=hull;c.people=20;c.level=1;return c;}
 it.each(['repair','rescue'] as const)('distinguishes carried and left case for %s and locks after reload',choice=>{
  const c=relay();const people=c.people,supplies=c.supplies;expect(chooseRelay(c,choice)).toBe(true);const html=relayReceipt(c);
- expect(html).toContain(`留站封存：${choice==='repair'?'救援包':'工具箱'}`);expect(html).toContain(`本章已帶走：${choice==='repair'?'工具箱':'救援包'}`);
- expect(html).not.toContain(`留站封存：${choice==='repair'?'工具箱':'救援包'}`);expect(c.people).toBe(people+(choice==='rescue'?2:0));expect(c.supplies).toBe(supplies+(choice==='rescue'?4:0));
+ expect(html).toContain(`留在站裡：${choice==='repair'?'救援包':'工具箱'}`);expect(html).toContain(`帶走了${choice==='repair'?'工具箱':'救援包'}`);
+ expect(html).not.toContain(`留在站裡：${choice==='repair'?'工具箱':'救援包'}`);expect(c.people).toBe(people+(choice==='rescue'?2:0));expect(c.supplies).toBe(supplies+(choice==='rescue'?4:0));
  const saved=parse(JSON.stringify(c))!;expect(saved).toEqual(c);expect(chooseRelay(saved,choice==='repair'?'rescue':'repair')).toBe(false);
 });
 it.each([69,95,100])('hull %s forecast, committed accounting and reserve are consistent',hull=>{
- const c=relay(hull),html=dispatchView(c,'repair');expect((html.match(/轉備修 18％/g)??[]).length).toBe(hull===100?1:0);expect(html).not.toContain('預選工具箱');expect(html).not.toContain('case-state');
+ const c=relay(hull),html=dispatchView(c,'repair');expect((html.match(/18％ 零件全部留著/g)??[]).length).toBe(hull===100?1:0);expect(html).not.toContain('預選工具箱');expect(html).not.toContain('case-state');
  chooseRelay(c,'repair');expect(c.hull).toBe(Math.min(100,hull+18));expect(c.repairCredit).toBe(Math.max(0,hull-82));const receipt=relayReceipt(c);
- if(hull===69){expect(receipt).toContain('本箱不轉備修');expect(receipt).not.toContain('自動補');expect(c.log.at(-1)).not.toContain('自動補');}else expect(receipt).toContain(`本箱備修入帳 ${hull-82}％`);
+ if(hull===69){expect(receipt).toContain('零件剛好用完');expect(receipt).not.toContain('自動補');expect(c.log.at(-1)).not.toContain('自動補');}else expect(receipt).toContain(`總共能補 ${hull-82}％`);
 });
-it('rescue guard collaboration promises the exact real guard increase in either case field',()=>{const c=relay();c.people=21;c.level=0;const html=dispatchView(c,'rescue');expect(html).toContain('守衛火力 8→9');expect(html).not.toContain('守衛增援');expect(html.split('守衛火力 8→9')).toHaveLength(2);expect(html).toContain('林叔、阿禾不會加入');expect(html).not.toContain('仍生效');});
+it('rescue guard collaboration promises the exact real guard increase in either case field',()=>{const c=relay();c.people=21;c.level=0;const html=dispatchView(c,'rescue');expect(html).toContain('守衛火力 8→9');expect(html).not.toContain('守衛增援');expect(html.split('守衛火力 8→9')).toHaveLength(2);expect(html).toContain('林叔、阿禾留在站裡');expect(html).not.toContain('仍生效');});
 it('counts every physical exit immediately, completes one group only after its fourth exit, and persists removed sprites',()=>{
  const c=newCampaign();c.segment=1;begin(c);layBait(c,'west');for(let i=0;i<500&&!c.progress.diversion['1:west']?.escaped;i++)tick(c,.05);
  expect(c.progress.diversion['1:west'].escaped).toBeGreaterThan(0);expect(c.progress.diversion['1:west'].escaped).toBeLessThan(4);expect(c.progress.divertedGroups).toEqual([]);
- expect(diversionProgress(c).join()).toContain(`${c.progress.diversion['1:west'].escaped}／4 已出界`);
+ expect(diversionProgress(c).join()).toContain(`${c.progress.diversion['1:west'].escaped}／4 隻`);
  const saved=parse(JSON.stringify(c))!;expect(saved.progress.diversion).toEqual(c.progress.diversion);run(saved,5);expect(saved.progress.diversion['1:west']).toEqual({total:4,escaped:4});expect(saved.progress.divertedGroups).toEqual(['1:west']);expect(saved.progress.enemies.filter(e=>e.group==='1:west')).toEqual([]);
  const again=parse(JSON.stringify(saved))!;expect(again.progress.diversion).toEqual(saved.progress.diversion);run(again,1);expect(again.progress.divertedGroups).toEqual(['1:west']);
 });
@@ -32,5 +32,5 @@ it.each([[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]])('each person card own
  for(let person=0;person<3;person++){const html=crewCardView(c,person);expect(html).toContain(`${c.crew.fatigue[person]}→${predicted[person]} 格`);expect(html).toContain('card-effect');}
  settle(c.crew,0);expect(c.crew.fatigue).toEqual(predicted);expect(parse(JSON.stringify(c))!.crew.fatigue).toEqual(predicted);
 });
-it('names the replaced watch and shows explicit zero shields without changing the preview',()=>{const c=newCampaign();c.crew.plan={driver:0,watch:2,rest:1};c.crew.fatigue=[2,0,2];c.crew.rested=1;c.level=1;const frozen=structuredClone(c);expect(crewCardView(c,1,{person:1,role:'watch'})).not.toContain('原安');expect(crewEffectView(c,{person:1,role:'watch'})).toContain('安原任守夜：14秒預警 → 熹 18秒預警');expect(crewCardView(c,2)).toContain('可擋 0 次');expect(c).toEqual(frozen);});
-it('reserve deducts exactly the next unshielded real night impact and persists',()=>{const c=relay(100);chooseRelay(c,'repair');c.segment=5;c.screen='intro';c.progress=newCampaign().progress;c.crew.rested=null;begin(c);inspect(c,'passenger-breathing');inspect(c,'window-silhouette');seal(c,actualThreat(c));expect(c.crew.shield).toBe(0);counter(c,'brace');expect(c.hull).toBe(100);expect(c.repairCredit).toBe(12);expect(c.log.join()).toContain('備修 18→12％，扣用 6％');expect(parse(JSON.stringify(c))!.repairCredit).toBe(12);});
+it('names the replaced watch and shows explicit zero shields without changing the preview',()=>{const c=newCampaign();c.crew.plan={driver:0,watch:2,rest:1};c.crew.fatigue=[2,0,2];c.crew.rested=1;c.level=1;const frozen=structuredClone(c);expect(crewCardView(c,1,{person:1,role:'watch'})).not.toContain('原安');expect(crewEffectView(c,{person:1,role:'watch'})).toContain('原本安守夜提早 14 秒發現，換熹提早 18 秒發現');expect(crewCardView(c,2)).toContain('擋不了撞擊');expect(c).toEqual(frozen);});
+it('reserve deducts exactly the next unshielded real night impact and persists',()=>{const c=relay(100);chooseRelay(c,'repair');c.segment=5;c.screen='intro';c.progress=newCampaign().progress;c.crew.rested=null;begin(c);inspect(c,'passenger-breathing');inspect(c,'window-silhouette');seal(c,actualThreat(c));expect(c.crew.shield).toBe(0);counter(c,'brace');expect(c.hull).toBe(100);expect(c.repairCredit).toBe(12);expect(c.log.join()).toContain('拿備用零件補了 6％，回到 100％。零件還有 12％');expect(parse(JSON.stringify(c))!.repairCredit).toBe(12);});

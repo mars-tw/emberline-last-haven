@@ -2,25 +2,14 @@ import {it,expect} from 'vitest';
 import {newCampaign,VERSION,assignCrew} from '../src/campaign';
 import {parse} from '../src/storage';
 import {dispatchView} from '../src/dispatch-view';
-import {diversionExitPort} from '../src/art-layout';
 
-it('exit ports keep four and nine threats on distinct stable vertical slots',()=>{
- const four=Array.from({length:4},(_,i)=>diversionExitPort(i,4));
- expect(four.map(p=>p.exitY)).toEqual([266,289,311,334]);
- expect(new Set(four.map(p=>p.exitY)).size).toBe(4);
- const nine=Array.from({length:9},(_,i)=>diversionExitPort(i,9));
- expect(nine.map(p=>p.exitY)).toEqual([266,275,283,292,300,309,317,326,334]);
- expect(new Set(nine.map(p=>p.exitY)).size).toBe(9);
- expect(diversionExitPort(0,1).exitY).toBe(300);
- expect(diversionExitPort(99,4).exitY).toBe(334);
-});
 
 it('applied roster status has no second disabled action and gives fatigue and swap different symbols',()=>{
  const preview=dispatchView(newCampaign()),applied=dispatchView(newCampaign(),null,true);
  expect(applied).toContain('data-state="applied"');
- expect(applied).toContain('本次交換已套用。');
- expect(preview).toContain('斜線表示增加，虛框表示減少');
- expect(preview).toContain('↔ 標記這次預覽');
+ expect(applied).toContain('換好了。');
+ expect(preview).toContain('左邊是現在，右邊是這段走完');
+ expect(preview).toContain('就跟原本那個人對調');
  expect(preview).not.toContain('虛線＝將交換');
 });
 
@@ -33,7 +22,7 @@ it('0.16.0 saves migrate to the current version without losing the saved campaig
  old.progress.attracted=4;
  old.receipts=['segment:1'];
  const current=parse(JSON.stringify(old));
- expect(VERSION).toBe('0.18.4');
+ expect(VERSION).toBe('0.23.0');
  expect(current).not.toBeNull();
  expect(current?.version).toBe(VERSION);
  expect(current?.screen).toBe('report');

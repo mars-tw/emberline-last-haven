@@ -1,0 +1,13 @@
+/* 夜車結算也能看整備結果。車況圖留在票根內，不改按鈕的高度。 */
+#app[data-screen=report] .ticket::before {
+ content:"";
+ float:right;
+ width:clamp(31px,10vw,52px);
+ aspect-ratio:33/62;
+ margin:0 -12px 4px 6px;
+ background:url('/art/r25/scene/trucks.webp') left center / 300% 100% no-repeat;
+ filter:drop-shadow(0 2px 2px #39190f75);
+}
+#app[data-screen=report][data-rig="0"] .ticket::before {background-image:url('/art/r3/truck.png');background-size:100% 100%}
+#app[data-screen=report][data-rig="2"] .ticket::before {background-position:center}
+#app[data-screen=report][data-rig="3"] .ticket::before {background-position:right center}

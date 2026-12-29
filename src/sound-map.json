@@ -1,0 +1,404 @@
+{
+ "tap": {
+  "files": [
+   "tap-1.m4a",
+   "tap-2.m4a",
+   "tap-3.m4a"
+  ],
+  "gain": 0.7
+ },
+ "wrench": {
+  "files": [
+   "wrench-1.m4a",
+   "wrench-2.m4a"
+  ],
+  "gain": 1.0
+ },
+ "body": {
+  "files": [
+   "body-1.m4a",
+   "body-2.m4a",
+   "body-3.m4a",
+   "body-4.m4a"
+  ],
+  "gain": 1.0
+ },
+ "fall": {
+  "files": [
+   "fall-1.m4a",
+   "fall-2.m4a",
+   "fall-3.m4a",
+   "fall-4.m4a"
+  ],
+  "gain": 1.0
+ },
+ "crash": {
+  "files": [
+   "crash-1.m4a",
+   "crash-2.m4a",
+   "crash-3.m4a"
+  ],
+  "gain": 1.0
+ },
+ "bucket": {
+  "files": [
+   "bucket-1.m4a",
+   "bucket-2.m4a",
+   "bucket-3.m4a"
+  ],
+  "gain": 1.0
+ },
+ "climb": {
+  "files": [
+   "climb-1.m4a",
+   "climb-2.m4a",
+   "climb-3.m4a"
+  ],
+  "gain": 1.0
+ },
+ "shutter": {
+  "files": [
+   "shutter-1.m4a",
+   "shutter-2.m4a",
+   "shutter-3.m4a"
+  ],
+  "gain": 1.0
+ },
+ "roofhit": {
+  "files": [
+   "roofhit-1.m4a",
+   "roofhit-2.m4a",
+   "roofhit-3.m4a"
+  ],
+  "gain": 1.0
+ },
+ "glasshit": {
+  "files": [
+   "glasshit-1.m4a",
+   "glasshit-2.m4a",
+   "glasshit-3.m4a"
+  ],
+  "gain": 1.0
+ },
+ "gate": {
+  "files": [
+   "gate-1.m4a",
+   "gate-2.m4a"
+  ],
+  "gain": 1.0
+ },
+ "icecreak": {
+  "files": [
+   "icecreak-1.m4a",
+   "icecreak-2.m4a",
+   "icecreak-3.m4a"
+  ],
+  "gain": 1.0
+ },
+ "glass": {
+  "files": [
+   "glass.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 6.55
+ },
+ "roofdrag": {
+  "files": [
+   "roofdrag.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 7.35
+ },
+ "claw": {
+  "files": [
+   "claw.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 3.75
+ },
+ "engine": {
+  "files": [
+   "engine.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 31.55
+ },
+ "idle": {
+  "files": [
+   "idle.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 9.55
+ },
+ "ignition": {
+  "files": [
+   "ignition-1.m4a"
+  ],
+  "gain": 1.0
+ },
+ "horn": {
+  "files": [
+   "horn-1.m4a"
+  ],
+  "gain": 1.0
+ },
+ "wind": {
+  "files": [
+   "wind.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 49.55
+ },
+ "snowwind": {
+  "files": [
+   "snowwind.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 41.55
+ },
+ "cabinwind": {
+  "files": [
+   "cabinwind.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 49.55
+ },
+ "waves": {
+  "files": [
+   "waves.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 59.55
+ },
+ "rain": {
+  "files": [
+   "rain.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 41.55
+ },
+ "rails": {
+  "files": [
+   "rails.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 49.55
+ },
+ "whistle": {
+  "files": [
+   "whistle-1.m4a"
+  ],
+  "gain": 1.0,
+  "cool": 6
+ },
+ "stove": {
+  "files": [
+   "stove.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 38.55
+ },
+ "fire": {
+  "files": [
+   "fire.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 31.55
+ },
+ "flare": {
+  "files": [
+   "flare.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 23.55
+ },
+ "ignite": {
+  "files": [
+   "ignite-1.m4a"
+  ],
+  "gain": 1.0
+ },
+ "sleep": {
+  "files": [
+   "sleep.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 51.55
+ },
+ "surge": {
+  "files": [
+   "surge.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 49.55
+ },
+ "wavehit": {
+  "files": [
+   "wavehit-1.m4a",
+   "wavehit-2.m4a"
+  ],
+  "gain": 1.0
+ },
+ "horde": {
+  "files": [
+   "horde.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 15.55
+ },
+ "lurk": {
+  "files": [
+   "lurk.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 15.55
+ },
+ "howl": {
+  "files": [
+   "howl-1.m4a",
+   "howl-2.m4a",
+   "howl-3.m4a"
+  ],
+  "gain": 1.0,
+  "cool": 0.6
+ },
+ "lunge": {
+  "files": [
+   "lunge-1.m4a",
+   "lunge-2.m4a",
+   "lunge-3.m4a"
+  ],
+  "gain": 1.0,
+  "cool": 0.5
+ },
+ "shot": {
+  "files": [
+   "shot-1.m4a",
+   "shot-2.m4a"
+  ],
+  "gain": 0.8
+ },
+ "glassbreak": {
+  "files": [
+   "glassbreak-1.m4a"
+  ],
+  "gain": 1.0
+ },
+ "icebreak": {
+  "files": [
+   "icebreak-1.m4a",
+   "icebreak-2.m4a"
+  ],
+  "gain": 1.0
+ },
+ "chain": {
+  "files": [
+   "chain-1.m4a",
+   "chain-2.m4a"
+  ],
+  "gain": 1.0
+ },
+ "skid": {
+  "files": [
+   "skid-1.m4a",
+   "skid-2.m4a"
+  ],
+  "gain": 1.0
+ },
+ "carrier": {
+  "files": [
+   "carrier.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 4.0431
+ },
+ "static": {
+  "files": [
+   "static.m4a"
+  ],
+  "gain": 1.0,
+  "loop": true,
+  "start": 0.15,
+  "end": 3.35
+ },
+ "title": {
+  "files": [],
+  "gain": 1.0,
+  "music": true,
+  "loop": true,
+  "start": 0.15,
+  "end": 92.15,
+  "from": 11.519
+ },
+ "convoy": {
+  "files": [],
+  "gain": 1.0,
+  "music": true,
+  "loop": true,
+  "start": 0.15,
+  "end": 88.15,
+  "from": 60.03
+ },
+ "holdout": {
+  "files": [],
+  "gain": 1.0,
+  "music": true,
+  "loop": true,
+  "start": 0.15,
+  "end": 128.15,
+  "from": 25.514
+ },
+ "nightwatch": {
+  "files": [],
+  "gain": 1.0,
+  "music": true,
+  "loop": true,
+  "start": 0.15,
+  "end": 64.15,
+  "from": 85.049
+ },
+ "lighthouse": {
+  "files": [],
+  "gain": 1.0,
+  "music": true,
+  "loop": false
+ }
+}

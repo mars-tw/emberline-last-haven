@@ -11,7 +11,9 @@
 | 夜行列車：守夜協定 contributors | `public/art/train/carriages/sleep.webp`、`a07-clips/listen.webp`、`startle.webp` | **CC BY 4.0**（https://creativecommons.org/licenses/by/4.0/），署名「夜行列車：守夜協定 contributors」。授權聲明保存在 `vendor/train/SOURCE_README.md`；整合時僅在 Canvas 依共用版面呈現與疊加色調，沒有改寫原檔 |
 | Kenney Vleugels／Kenney，Top-Down Tanks／Remastered | `public/art/env/kenney_road_debris.png`，作據點障礙物 | CC0 1.0，https://kenney.nl/assets/top-down-tanks-remastered；灰燼既有裁切、縮放與 atlas 衍生，未改原始檔 |
 
-既有 `oga_` 檔名在灰燼 R71 已改用專案生成圖像，不能把目前內容誤標成 OpenGameArt 原圖。A-07 為既有真幀圖集，manifest 的 `sourceModelIdentifier` 是 null；沒有新聲稱 gpt-image-2。北方燈塔 SVG 圖示為本輪本機手繪向量，MIT；介面與音效由本輪程式產生，音效使用 Web Audio triangle oscillator，無第三方錄音或遠端服務。字型使用裝置已安裝的 Microsoft JhengHei／PingFang TC／DFKai-SB／BiauKai／系統 monospace，不散布字型檔。
+0.21.2 起，遊戲裡已經沒有用到的舊圖（第一到第四輪被取代的版本、上表的 Kenney 障礙物與夜行列車車廂圖）不再放在目錄裡，檔案留在 Git 歷史。各輪清單和署名照舊保留。
+
+既有 `oga_` 檔名在灰燼 R71 已改用專案生成圖像，不能把目前內容誤標成 OpenGameArt 原圖。A-07 為既有真幀圖集，manifest 的 `sourceModelIdentifier` 是 null；沒有新聲稱 gpt-image-2。北方燈塔的 SVG 圖示和 Web Audio 合成音效，2.1.2（7）起已經全部移除。字型使用裝置已安裝的 Microsoft JhengHei／PingFang TC／DFKai-SB／BiauKai／系統 monospace，不散布字型檔。
 
 沿用的灰燼 R79 氣氛圖原來源已記錄 `gpt-image-2`；原 manifest 保存在 `vendor/ashes/start-art-manifest.json`。上述原圖與 CC BY 素材保留原檔與署名，R1 不覆寫既有來源。實際複製檔案、SHA-256 與本機來源 HEAD 見 `docs/evidence/source-manifest.json`；完整素材清單見 `docs/store/asset-manifest.json`。
 
@@ -82,3 +84,57 @@ Railway hand-cranked radio illustration: generated with OpenAI image_gen__imageg
 Content R14: rescue-team duo illustration, Lao Xi duty cutout and An rest/roof-guard two-pose atlas generated with image_gen__imagegen (three calls, three original PNGs, three lossless WebP runtime images). Actual model slug not exposed. Transparent alpha preserved; only uniform downscale and format conversion. MIT project artwork. Prompts and hashes: docs/art/PROMPTS_CONTENT_R14.json and ASSET_MANIFEST_CONTENT_R14.json. These are still illustrations, not a new frame animation.
 
 Content R16: Lin Shu repairing and A He watching the window, one transparent atlas generated with image_gen__imagegen (one call). One lossless WebP atlas and one paired 64px portrait crop derived from the same source. Generated alpha retained with faint fringe cleanup and uniform downscale. Actual model slug not exposed; requested gpt-image-2 remains unverified. MIT project artwork. Source, prompt and hashes: docs/art/ASSET_MANIFEST_CONTENT_R16.json and PROMPT_CONTENT_R16.txt. Still role illustrations, not frame animation.
+
+## R19 圖示與開場主視覺（2026-11-02）
+
+新圖示「亮著頭燈的裝甲卡車駛出灰燼」由 OpenAI `gpt-image-2-2026-04-21`（API，1024×1024，quality high）生成，同批三張選用 `ac_a_1`。原圖保存在 `docs/art/masters/r19/ac_a_1.png`（SHA-256 `b091dd3ace3d594fa3e7b1cc90b50a85848b618ec4edd19c7cb5ec4409a2cd4b`），完整提示詞與每個衍生檔的雜湊見 `docs/art/ASSET_MANIFEST_R19.json`。
+
+網頁版所有圖示都由這一張縮出：`public/icons/` 的 icon-192／icon-512／maskable-512／apple-touch-icon／favicon-32、`public/favicon.ico`，以及開場主視覺 `public/art/r19/keyart.webp`。只做 Lanczos 縮圖與格式轉換；maskable 版把原圖縮到安全區內，四邊以原圖邊緣色淡出，沒有重繪。舊的 R5 app-192／app-512 與手繪燈塔向量圖示不再被頁面或 manifest 使用，R5 檔案留在 `public/art/r5/` 作為歷史紀錄，不再進離線快取。
+
+署名「Emberline: Last Haven contributors / OpenAI gpt-image-2」，以本專案 MIT 範圍散布。原生 App 殼（`game-store-publisher/native-kit/apps/ashes-convoy`）的圖示另行處理，本輪未改動。
+
+## R21 乘客、冰河、漲潮與結局（2026-12-22）
+
+30 位乘客的立繪與路邊立姿、冰河與海岸公路、漲潮水面、夜車車廂變化、卡車剖面與四張結局圖。後製由 `scripts/art-r21.py` 完成：裁切、去背、縮放、接縫淡化和暗部提亮。人物都是虛構的。隨本專案 MIT 範圍散布。
+
+## R22 裂冰與大浪（2026-12-23）
+
+冰面裂紋、冰洞、大浪、浪花和退潮白沫。後製由 `scripts/art-r22.py` 完成：去底、裁切、旋轉、縮放，裂紋沿著原圖的裂縫一格一格往外長，浪沿著水流方向推成連續格。隨本專案 MIT 範圍散布。
+
+## 2.1.2（7）光影、敵人、介面、車廂與聲音（2026-12-24）
+
+檔案在 `public/art/r24/` 和 `public/audio/`。
+
+| 檔案 | 來源 | 授權 | 怎麼做的 |
+|---|---|---|---|
+| `runner*`、`shambler*` | 本專案 R3 的敵人圖集母檔（OpenAI image_gen，見上面 R3） | 本專案 MIT | `scripts/art/foe_sheet.py`：切格、縮放、調色、加邊緣光、標眼睛位置 |
+| `climber`、`beast-face` | 本專案 R4 的攀車者圖集母檔（OpenAI image_gen，見上面 R4） | 本專案 MIT | 同上 |
+| `beast`、`beast-claw`、`xi-guard`、`xi-watch` | 本專案 R5 的夜車背景與熹姿態表母檔（OpenAI image_gen，見上面 R5） | 本專案 MIT | 同上 |
+| `plate*`、`turn-*`、`pause`、`disc-hot`、`panel` | 本專案 R2 路牌與 R3 救援車母檔（OpenAI image_gen，見上面 R2、R3） | 本專案 MIT | `scripts/art/ui_kit.py`：裁切、拼接、調色 |
+| `flame`、`smoke`、`burst`、`air` | Blender Mantaflow 模擬與 Cycles 算圖 | 自製，本專案 MIT | `scripts/art/fx.py` |
+| `glow` | Python 算的柔光貼圖 | 自製，本專案 MIT | 只用在燈光的柔邊 |
+| `train*`、`lamp-*`、`frost-*`、`glass*`、`view-*` | 本專案既有插圖 | 本專案 MIT | `scripts/art/carriage.py`：裁切、去燈、分層 |
+| Music | Commercial edition only | No recordings included in this source distribution | |
+| `audio/` 的打擊與機件聲 | Kenney Impact Sounds 1.0 | CC0 1.0，<https://kenney.nl/assets/impact-sounds> | `scripts/audio-build.py` |
+| `audio/` 的引擎、風、浪、火、怪聲 | BigSoundBank（Joseph SARDIN）實錄，編號見 `docs/audio/實錄清單.json` | CC0 1.0，<https://bigsoundbank.com/> | `scripts/audio-build.py` |
+
+本版僅提供 CC0 音效。舊的攀車紅圈、路程條、誘餌虛線和敵人腳下的圈，這一版全部拿掉。
+
+## 手機 App 使用的元件
+
+原生殼使用 Capacitor 8.5.2（MIT，Copyright (c) 2017-present Drifty Co.）、@capacitor/app 8.1.2 與 @capacitor/preferences 8.0.1（MIT，Copyright 2020-present Ionic），以及 @capacitor-community/admob 8.3.2（MIT，Copyright (c) 2021 Capacitor Community）。MIT 條款全文同隨附的 LICENSE.txt。獎勵廣告由 Google Mobile Ads SDK 播放，依 Google 的服務條款使用。網頁版不含這些元件。
+
+## 2.3.0 夜車與沿線車站
+
+| 遊戲內插畫 | 來源及用途 |
+|---|---|
+| `art/u7/dawn.webp`、`fleet.webp` | 以本作車廂的色彩和材質為參考，用 OpenAI 圖像工具生成開場海報、柴油機車和三階改裝外觀。 |
+| `art/u7/cars.webp`、`sites.webp`、`rack.webp` | 同系列生成的醫護車、餐車、駕駛室、三地月台及夜車設備。分層顯示，設備燈光跟隨警報。 |
+| `art/u7/flung.webp` | 依本作攀車者造型生成八格翻摔姿勢，和原本的倒地分開播放。 |
+
+這六張圖經 FFmpeg 編碼為 WebP，隨本專案依 MIT 條款提供。
+
+## 2.3.0（10）末班車
+
+- `art/u10/roads/` 的市區、山路、隧道、雪路和海邊，以及 `boarding.webp` 的貨車換乘場景，使用 OpenAI 圖像工具生成，經 FFmpeg 轉為 WebP。
+- `art/u10/shards.webp` 是同系列生成的八格投石與碎裂圖。四種公路敵人沿用本作的逐格追逐、撲擊和翻摔動作。

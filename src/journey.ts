@@ -1,6 +1,6 @@
 /** Offline journey decisions. No clocks or random rolls in the persisted rules. */
 export const CREW_NAMES=['老席','熹','安'] as const;
-export const CREW_TRAITS=['夜巡熟手：守夜預警多 2 秒','熟悉車身：開車甩尾快 0.5 秒','善於調息：休息使疲勞減少 3 格'] as const;
+export const CREW_TRAITS=['夜巡老手，提早 2 秒聽到怪聲','熟車，甩尾少等 0.5 秒','很會睡，一次消 3 格疲勞'] as const;
 export const TRAIT_ROLES=['watch','driver','rest'] as const;
 export const CREW_RULES={driftBase:5.5,driftFatigue:.75,driverTrait:.5,watchBase:16,watchLevel:2,watchFatigue:2,watchTrait:2,watchMinimum:6,fatigueMaximum:3,workFatigue:1,restRecovery:2,restTraitRecovery:3} as const;
 export function driverNumbers(crew:Crew,person=crew.plan.driver){const r=CREW_RULES,base=r.driftBase,fatigue=crew.fatigue[person],rate=r.driftFatigue,trait=person===1?r.driverTrait:0;return {base,fatigue,rate,trait,seconds:base+fatigue*rate-trait};}
@@ -8,7 +8,7 @@ export function watchNumbers(crew:Crew,level=0,person=crew.plan.watch){const r=C
 export function fatigueNumbers(crew:Crew,person:number){const r=CREW_RULES,before=crew.fatigue[person],rest=crew.plan.rest===person,recovery=rest?(person===2?r.restTraitRecovery:r.restRecovery):0,gain=rest?0:r.workFatigue,raw=before+gain-recovery,floor=Math.max(0,-raw),cap=Math.max(0,raw-r.fatigueMaximum);return {before,gain,recovery,floor,cap,after:raw+floor-cap};}
 export const driftSeconds=(crew:Crew)=>driverNumbers(crew).seconds;
 export const watchBonus=(crew:Crew)=>watchNumbers(crew).trait;
-export function crewPreview(crew:Crew,level=0){const w=watchNumbers(crew,level),f=fatigueNumbers(crew,crew.plan.rest);return [`${CREW_NAMES[crew.plan.driver]}開車：甩尾冷卻 ${driftSeconds(crew)} 秒`,`${CREW_NAMES[crew.plan.watch]}守夜：後續每波 ${w.seconds} 秒預警${w.shield?'，可擋 1 次撞擊':''}`,`${CREW_NAMES[crew.plan.rest]}休息：本段後疲勞減少 ${f.before-f.after} 格`];}
+export function crewPreview(crew:Crew,level=0){const w=watchNumbers(crew,level),f=fatigueNumbers(crew,crew.plan.rest);return [`${CREW_NAMES[crew.plan.driver]}開車：甩完等 ${driftSeconds(crew)} 秒能再甩`,`${CREW_NAMES[crew.plan.watch]}守夜：提早 ${w.seconds} 秒發現${w.shield?'，能擋 1 次撞擊':'，擋不了撞擊'}`,`${CREW_NAMES[crew.plan.rest]}休息：${f.before===f.after?'本來就不累，躺著也好':`這段走完，疲勞少 ${f.before-f.after} 格`}`];}
 export const ROLES=['driver','watch','rest'] as const;
 export type Role=typeof ROLES[number];
 export type Crew={fatigue:number[];plan:Record<Role,number>;planConfirmed:boolean;rested:number|null;applied:number;shield:number;driftPenalty:number;warningPenalty:number;history:{segment:number;plan:Record<Role,number>;fatigue:number[]}[]};
@@ -30,13 +30,7 @@ export const RAIDS:readonly Raid[][]=[
 ];
 export const raidsFor=(segment:number,attempt=0):Raid[]=>RAIDS[Math.floor(segment/3)].map((raid,i)=>({at:raid.at+(i&&attempt?(attempt%2?2:-2):0),lanes:raid.lanes.map(g=>({...g,count:Math.min(9,g.count+(i&&attempt?(attempt%2?-1:1):0))}))}));
 export function raidText(raid:Raid){return `${raid.at} 秒 ${raid.lanes.map(l=>`${LANE_NAMES[l.lane]} ${l.count} 隻`).join('＋')}`;}
-export function nextRaidText(raid:Raid,time:number){return `${Math.max(0,Math.ceil(raid.at-time))} 秒・下一批${raid.lanes.map(l=>`${LANE_NAMES[l.lane]} ${l.count} 隻`).join('＋')}`;}
-export function raidChanges(segment:number,attempt:number){const raids=raidsFor(segment,attempt),before=raidsFor(segment,Math.max(0,attempt-1));return raids.map((r,i)=>attempt>0&&JSON.stringify(r)!==JSON.stringify(before[i]));}
-export function raidComparison(segment:number,attempt:number,batch:number,lane:Lane){
- const now=raidsFor(segment,attempt)[batch],old=raidsFor(segment,Math.max(0,attempt-1))[batch];
- const count=now.lanes.find(g=>g.lane===lane)?.count,previous=old.lanes.find(g=>g.lane===lane)?.count;
- return !attempt?'首次偵察':now.at===old.at&&count===previous?'與上次相同':`有變動：${now.at} 秒／${count} 隻（上次 ${old.at} 秒／${previous} 隻）`;
-}
+export function nextRaidText(raid:Raid,time:number){return `${Math.max(0,Math.ceil(raid.at-time))} 秒後來・${raid.lanes.map(l=>`${LANE_NAMES[l.lane]} ${l.count} 隻`).join('＋')}`;}
 export const baitMatches=(bait:string,lane:Lane)=>bait===lane;
 
-export const BAIT_HINTS:Record<Lane,string>={west:'只引西線，慢速拖住；東線會繼續前進。',center:'只接中央縱隊；兩翼不會跟來。',east:'只引東線，快速引進射界；西線不受影響。'};
+export const BAIT_HINTS:Record<Lane,string>={west:'西側的會慢慢跟過去，別邊照樣衝過來。',center:'只有中間的會跟，兩邊照樣衝過來。',east:'東側的很快就被引走，別邊照樣衝過來。'};

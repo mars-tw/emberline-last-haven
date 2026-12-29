@@ -1,0 +1,24 @@
+/* Preserve the title artwork. Localized names sit below the original logo. */
+.language-title{display:none}
+html:not(:lang(zh-Hant)) .language-title{display:block;color:var(--amber);font-size:clamp(17px,5vw,23px);font-weight:800;line-height:1.18;margin:-6px 0 11px;text-shadow:0 2px 8px #090605}
+html:lang(ko){font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+html:lang(ja){font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",system-ui,sans-serif}
+html:lang(zh-Hans){font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+html:lang(en){font-family:system-ui,sans-serif;overflow-wrap:anywhere}
+#language{display:block;width:100%;margin:6px 0 8px;min-height:44px;color:var(--amber)}
+#policy .book-header{margin-inline:0;padding-inline:0}
+#policy .book-header h2{font-size:clamp(17px,5vw,22px);text-wrap:balance}
+#policy .book-header button{flex:none;max-width:48%;padding:4px 6px;border-width:7px}
+#policy-current{color:var(--amber);font-weight:700}
+#policy-language{max-width:100%;white-space:normal}
+html:lang(en) .tabs,html:lang(ko) .tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+html:lang(en) .tabs button,html:lang(ko) .tabs button{padding:2px;font-size:clamp(12px,3.6vw,15px);letter-spacing:0}
+html:lang(en) #controls button,html:lang(ko) #controls button{letter-spacing:0;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+html:lang(en) .night-control-action,html:lang(ko) .night-control-action{font-size:15px}
+html:lang(en) #drift,html:lang(ko) #drift{white-space:pre-line!important;font-size:16px}
+html:lang(en) .title-hook,html:lang(ko) .title-hook{font-size:16px;text-wrap:balance}
+@media(max-height:690px){html:not(:lang(zh-Hant)) .title-logo{width:min(69vw,37vh)}}
+html:lang(en) #book .tabs button{padding:0;border-width:6px;overflow-wrap:normal;white-space:nowrap;font-size:clamp(12px,3.45vw,15px)}
+html:lang(ja) #book .tabs{grid-template-columns:0.8fr 0.95fr 0.95fr 1.4fr;gap:4px}
+html:lang(ja) #book .tabs button{padding:0;border-width:6px;font-size:clamp(12px,3.6vw,15px);white-space:nowrap}
+@media(max-width:349px){html:lang(en) #book .tabs,html:lang(ja) #book .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,15 +1,15 @@
 import {it,expect} from 'vitest';
 import {newCampaign,begin,layBait,tick,chooseRelay,finish,VERSION} from '../src/campaign';
-import {countdown,lureState,reportSummary} from '../src/feedback';
+import {countdown,clockNote,lureState,reportSummary} from '../src/feedback';
 import {dispatchView,swapPreview} from '../src/dispatch-view';
-import {raidComparison} from '../src/journey';
+import {raidsFor} from '../src/journey';
 import {parse} from '../src/storage';
 
 it('counts each actual raid lane once, never relabels individual enemies as groups',()=>{
  const c=newCampaign();c.segment=1;begin(c);layBait(c,'west');
  for(let i=0;i<1200;i++)tick(c,.016);
  expect(c.progress.attracted).toBeGreaterThan(1);expect(c.progress.divertedGroups).toEqual(['1:west']);
- expect(countdown(c)).toContain('已引離 1／2 群');
+ expect(clockNote(c)).toBe('整群離站 1／2');
  expect(parse(JSON.stringify(c))!.progress.divertedGroups).toEqual(['1:west']);
 });
 it('shows three real enemy states and does not award a group during turning',()=>{
@@ -21,27 +21,26 @@ it('shows three real enemy states and does not award a group during turning',()=
 });
 it('does not finish at forty seconds when multiple individuals came from only one group',()=>{
  const c=newCampaign();c.segment=1;begin(c);c.progress.started=true;c.progress.time=39.99;c.progress.attracted=8;c.progress.divertedGroups=['1:west'];c.progress.defenseBatch=3;tick(c,.02);
- expect(c.screen).toBe('play');c.progress.divertedGroups.push('2:east');tick(c,.02);expect(c.screen).toBe('report');expect(reportSummary(c)).toContain('共引離 8 隻');
+ expect(c.screen).toBe('play');c.progress.divertedGroups.push('2:east');tick(c,.02);expect(c.screen).toBe('report');expect(reportSummary(c)).toContain('引走 8 隻');
 });
 it.each(['rescue','repair'] as const)('previews %s without consuming or sealing, then commits once',choice=>{
  const c=newCampaign();c.segment=1;begin(c);finish(c);const before=structuredClone(c),html=dispatchView(c,choice);
- expect(c).toEqual(before);expect(html).toContain('data-selected="true"');expect(html).toContain('已選');expect(html).toContain('封存另一箱');expect(html).not.toContain('class="case-state"');expect(html).toContain(`帶${choice==='rescue'?'救援包':'工具箱'}出發`);
+ expect(c).toEqual(before);expect(html).toContain('data-selected="true"');expect(html).toContain('選好了');expect(html).toContain('另一箱留給後面的人');expect(html).not.toContain('class="case-state"');expect(html).toContain(`帶${choice==='rescue'?'救援包':'工具箱'}出發`);
  expect(chooseRelay(c,choice)).toBe(true);expect(chooseRelay(c,choice==='rescue'?'repair':'rescue')).toBe(false);expect(parse(JSON.stringify(c))!.relay['0']).toBe(choice);
 });
 it('keeps unselected cases neutral and describes each case own loss',()=>{
  const c=newCampaign();c.segment=1;begin(c);finish(c);const html=dispatchView(c);
- expect(html).not.toContain('class="primary"');expect(html.match(/不選這箱，你會失去/g)).toHaveLength(2);expect(html).toContain('即修 0％（100％已滿）＋轉備修 18％＝18％');expect(html.split('轉備修 18％')).toHaveLength(2);
+ expect(html).not.toContain('class="primary"');expect(html.match(/不帶的話/g)).toHaveLength(2);expect(html).toContain('18％ 零件全部留著');expect(html.split('18％ 零件全部留著')).toHaveLength(2);
 });
 it('uses explicit roster idle and applied states and applicable trait roles',()=>{
  const c=newCampaign();c.crew.fatigue=[1,0,1];
- expect(dispatchView(c)).toContain('先點一個職務');expect(dispatchView(c,null,true)).toContain('disabled>已套用');
- for(const role of ['開車','守夜','休息'])expect(dispatchView(c)).toContain(`專長・${role}時生效`);
+ expect(dispatchView(c)).toContain('點一個職務');expect(dispatchView(c,null,true)).toContain('disabled>換好了');
+ for(const role of ['開車','守夜','休息'])expect(dispatchView(c)).toContain(`最適合${role}`);
  expect(swapPreview(c,1,'rest')).toContain('熹 守夜 → 休息；安 休息 → 守夜');expect(c.crew.fatigue).toEqual([1,0,1]);
 });
-it('compares every retry lane with actual previous values',()=>{
- expect(raidComparison(1,0,0,'west')).toBe('首次偵察');expect(raidComparison(1,1,0,'west')).toBe('與上次相同');
- expect(raidComparison(1,1,1,'east')).toBe('有變動：16 秒／3 隻（上次 14 秒／4 隻）');
- expect(raidComparison(1,2,1,'east')).toBe('有變動：12 秒／5 隻（上次 16 秒／3 隻）');
+it('changes only the later raids on a retry, within the published range',()=>{
+ const seen=(attempt:number,batch:number)=>{const r=raidsFor(1,attempt)[batch];return [r.at,r.lanes[0].lane,r.lanes[0].count];};
+ expect(seen(1,0)).toEqual(seen(0,0));expect([0,1,2].map(n=>seen(n,1))).toEqual([[14,'east',4],[16,'east',3],[12,'east',5]]);
 });
 it('migrates R3 without inventing historical groups and rejects missing current fields',()=>{
  const c=newCampaign();c.version='0.9.0';delete (c.progress as any).divertedGroups;

@@ -1,0 +1,29 @@
+#detour-live{display:block;font-size:14px;font-weight:700;color:var(--good)}
+#ad-armor{color:var(--good);font-size:14px}
+.detour-call{display:flex;gap:14px;align-items:center;line-height:1.45}
+.detour-call img{width:clamp(56px,19vw,90px);height:auto}
+.detour-call b{color:var(--good)}
+.detour-cost{color:var(--dim)}
+.detour-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.detour-actions button{padding:4px;border-width:9px}
+.detour-actions small{display:block;margin-top:4px;font-weight:500}
+.detour-history summary{font-weight:700;color:var(--amber);padding:12px 0;cursor:pointer}
+#app[data-screen=report] #controls button{font-size:clamp(14px,3.9vw,17px);border-width:9px;padding:3px 4px}
+@media(max-aspect-ratio:124/100){
+ #app[data-screen=report] .ticket{max-height:calc(100% - var(--top) - var(--low,180px) - 108px)}
+}
+@media(max-width:359px){
+ #detour-live{font-size:12px}
+ .detour-actions button{font-size:14px}
+ #detour-box h3{font-size:16px}
+ #supply-box .supply-body{gap:8px}
+ #supply-box .supply-body img{width:56px}
+}
+@media(max-height:420px){
+ #detour-box .book-header,#supply-box .book-header{padding-bottom:0}
+ #detour-box p,#detour-box h3,#supply-box p{margin:3px 0;line-height:1.35}
+ #detour-box h3{font-size:16px}
+ .detour-actions{margin-top:4px}
+ .detour-call img,#supply-box .supply-body img{width:60px}
+ #supply-box #supply-watch{min-height:46px}
+}

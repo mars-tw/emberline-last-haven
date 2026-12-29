@@ -1,0 +1,43 @@
+{
+  "status": "VERIFIED",
+  "round": "r19",
+  "generatedAssets": 1,
+  "source": {
+    "sha256": "b091dd3ace3d594fa3e7b1cc90b50a85848b618ec4edd19c7cb5ec4409a2cd4b",
+    "model": "gpt-image-2-2026-04-21"
+  },
+  "license": "MIT (project-owned art)",
+  "attribution": "Emberline: Last Haven contributors / OpenAI gpt-image-2",
+  "derivatives": [
+    {
+      "path": "public/icons/icon-512.png",
+      "sha256": "c655efb7d516755f7255aecb012726bcd8efdb0428a5d8a4118006888ce10ef2"
+    },
+    {
+      "path": "public/icons/icon-192.png",
+      "sha256": "075e3781ac67e8bcc2b03500f4166401ed8185c5870960a699a812ecb6886a27"
+    },
+    {
+      "path": "public/icons/apple-touch-icon.png",
+      "sha256": "a3b7c085e02ffa435bdc8c867a0619d953d63d41a315bae0318178f10ea8caa1"
+    },
+    {
+      "path": "public/icons/favicon-32.png",
+      "sha256": "d57cff093f288ff2c512aecb3628e14a175762e38b66add8b45e75441e7ad111"
+    },
+    {
+      "path": "public/favicon.ico",
+      "sha256": "6f81c87f3352a47c55bc2cab4c044ebe34904075a12255c61cf4c569d6af8a6b"
+    },
+    {
+      "path": "public/icons/maskable-512.png",
+      "sha256": "0a36e8d466a0559e82449fe4ed43acd719ce7862138b5f6ccf911cf7eabf3be4"
+    },
+    {
+      "path": "public/art/r19/keyart.webp",
+      "sha256": "5bf66055e3da56dba21ddb74d657f2f77a85189c182d424f0263a61d4c6aae03"
+    }
+  ],
+  "maskableEdgeColour": "#2d3335",
+  "processing": "Lanczos resize only; maskable = 84% art feathered onto sampled edge colour; no repaint."
+}
