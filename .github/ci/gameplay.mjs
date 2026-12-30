@@ -54,7 +54,7 @@ try {
         '  document.dispatchEvent(new Event("guard-ready"));',
         '  document.addEventListener("inspect-supplies",()=>{',
         '    if (ads.available()) throw new Error("Expected the offline build");',
-        '    c.screen="report";lastControlKey="";render();',
+        '    paused=false; c.screen="report";lastControlKey="";render();',
         '    if (document.querySelector("#supply-ad")) throw new Error("Unexpected live offer");',
         '    ads.available=()=>true;lastControlKey="";render();',
         '  },{once:true});',
@@ -79,12 +79,17 @@ try {
     await button.waitFor();
     const text = await button.textContent();
     assert.ok(text.includes(offer) && text.includes(remaining) && text.includes('3'),text);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForFunction(() => !document.getElementById('controls').inert);
     const positions = await page.locator('#supply-ad,#upgrade,#next').evaluateAll(nodes => nodes.map(el=>{
       const box=el.getBoundingClientRect();
-      return box.height>=44 && box.width>=44 && el.scrollWidth<=el.clientWidth &&
-        el.scrollHeight<=el.clientHeight && el.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2));
+      const hit = el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+      return { id:el.id, w:box.width, h:box.height, hit, extraX:el.scrollWidth-el.clientWidth, extraY:el.scrollHeight-el.clientHeight };
     }));
-    assert.ok(positions.length===3 && positions.every(Boolean));
+    assert.equal(positions.length,3);
+    for (const pos of positions) {
+      assert.ok(pos.w>=44 && pos.h>=44 && pos.extraX<=0 && pos.extraY<=0 && pos.hit, JSON.stringify({lang,...pos}));
+    }
     console.log('PASS:',lang,'guard spent exactly one armor, hull 100% on one line, offline and simulated crate labels');
     await page.context().close();
   }
